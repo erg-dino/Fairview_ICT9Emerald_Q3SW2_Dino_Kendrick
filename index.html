@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q3 Seatwork 2</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Retro-modern Filipino Music Store Theme */
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        .main-card {
+            margin-top: 30px;
+            background: #1e1e1e;
+            padding: 30px;
+            border: 3px solid #ffd700; /* Gold border like a guitar fret */
+            border-radius: 0px;
+        }
+        .local-store {
+            background-color: #ffd700;
+            color: #000;
+            padding: 10px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            border-left: 10px solid #cc0000; /* Red and Yellow for PH colors */
+        }
+        .brand-item {
+            border: 1px solid #444;
+            padding: 10px;
+            margin-bottom: 5px;
+            display: block;
+            text-decoration: none;
+            color: #00ff00; /* Neon green "available" vibe */
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="main-card">
+        <header class="text-center mb-4">
+            <h1 class="display-5">🎸 PINAS GUITAR FINDER</h1>
+        </header>
+
+        <div class="row">
+            <div class="col-md-12 text-center mb-5">
+                <div class="p-4 bg-dark rounded">
+                    <h2>Check Your "Student Discount"</h2>
+                    <p>Enter the price of the guitar you want:</p>
+                    <input type="number" id="guitarPrice" class="form-control w-50 mx-auto mb-3" placeholder="Enter Amount in Pesos">
+                    <button class="btn btn-warning fw-bold" onclick="calca()">See price</button>
+                    
+                    <div class="mt-4">
+                        <h4 class="text-secondary">Your Discounted Total:</h4>
+                        <h1 class="text-success">₱ <span id="finalTotal">0</span></h1> 
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <h3 class="border-bottom">Available Brands</h3>
+                <div class="brand-item">D&D Custom Guitars</div>
+                <div class="brand-item">RJ Guitars</div>
+                <div class="brand-item">Squier by Fender</div>
+                <div class="brand-item">Ibanez</div>
+            </div>
+
+            <div class="col-md-6 text-center">
+                <h3 class="border-bottom">Visit Branches</h3>
+                
+                <div class="local-store">
+                    RJ GUITAR CENTER
+                    <br><small>SM Mall of Asia, Pasay City</small>
+                </div>
+
+                <div class="local-store">
+                    JB MUSIC
+                    <br><small>SM Dasmariñas, Cavite</small>
+                </div>
+
+                <div class="local-store">
+                    LYRIC PIANO & ORGAN
+                    <br><small>Horseshoe Village, Quezon City</small>
+                </div>
+            </div>
+        </div>
+
+        <footer class="mt-5 text-center">
+            <p>Source: <a href="https://www.ddcustomguitars.com" class="text-warning">D&D Custom Guitars PH</a></p>
+            <hr class="bg-light">
+            <p>Q3 Seatwork 2 - Guitar Project</p>
+        </footer>
+    </div>
+</div>
+
+<script>
+    
+    function calca() {
+        
+        var price = document.getElementById('guitarPrice').value;
+
+        
+        var discountRate = 0.10;
+
+       
+        var discountAmount = price * discountRate;
+        var result = price - discountAmount;
+
+        //concatenation
+        document.getElementById('finalTotal').innerHTML = result;
+
+       
+    }
+</script>
+
+</body>
+</html>
